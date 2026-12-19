@@ -1,0 +1,55 @@
+@model IReadOnlyList<Concert>
+@{
+    ViewData["Title"] = "Афіша концертів";
+    var uk = CultureInfo.GetCultureInfo("uk-UA");
+}
+<div class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+            <span class="kicker"><span class="live-dot" aria-hidden="true"></span> НАВЧАЛЬНА АФІША</span>
+            <h1 id="hero-title">Музика<br><em>наживо<span>.</span></em></h1>
+            <p>Знайди свій концерт, обери квиток і спробуй безпечну симуляцію оплати.</p>
+            <a class="button acid" href="#catalog">Дивитися афішу <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><img src="~/img/sound.svg" alt="" width="660" height="460"></div>
+        <div class="hero-caption" aria-hidden="true"><span>CH / 001</span><span>ДЕМО-СЦЕНА</span></div>
+    </section>
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title" data-testid="catalog">
+        <div class="section-top">
+            <div>
+                <p class="eyebrow">01 / ПОДІЇ</p>
+                <h2 id="catalog-title">Найближчі концерти</h2>
+            </div>
+            <p class="quiet">Навчальні події · квитки не є дійсними</p>
+        </div>
+        <div class="concerts">
+            @for (var index = 0; index < Model.Count; index++)
+            {
+                var concert = Model[index];
+                var poster = concert.Theme switch
+                {
+                    "lime" => "poster-0",
+                    "orange" => "poster-1",
+                    "violet" => "poster-2",
+                    _ => "poster-" + (index % 3).ToString(CultureInfo.InvariantCulture)
+                };
+                <article class="concert" data-testid="concert-card">
+                    <div class="poster @poster" aria-hidden="true">
+                        <b>@((index + 1).ToString("D2", CultureInfo.InvariantCulture))</b>
+                        <div class="poster-symbol"></div>
+                        <span>CONCERTHUB / LIVE</span>
+                    </div>
+                    <div class="concert-body">
+                        <p class="concert-meta"><span>@concert.Genre</span><span>@concert.Date</span></p>
+                        <h3>@concert.Artist</h3>
+                        <p class="venue">@concert.Venue · @concert.City</p>
+                        <div class="concert-foot">
+                            <strong>@concert.Price.ToString("0.##", uk) ₴</strong>
+                            <a class="text-link" href="/tickets/@concert.Id" data-testid="select-ticket">Обрати квиток <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+</div>

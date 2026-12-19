@@ -1,0 +1,33 @@
+@model PaymentView
+@{
+    ViewData["Title"] = Model.Approved ? "Успішна симуляція" : "Оплату відхилено";
+    var uk = CultureInfo.GetCultureInfo("uk-UA");
+    var status = Model.Approved ? "approved" : "declined";
+}
+<div class="shell flow">
+    <a class="back" href="/#catalog"><span aria-hidden="true">←</span> До афіші</a>
+    <article class="result panel @status" data-testid="payment-result" data-status="@status">
+        <p class="eyebrow">03 / РЕЗУЛЬТАТ</p>
+        <div class="result-icon" aria-hidden="true">@(Model.Approved ? "✓" : "!")</div>
+        @if (Model.Approved)
+        {
+            <h1>Симуляція успішна</h1>
+            <p class="result-lead">Навчальну оплату підтверджено. Жодних коштів не списано.</p>
+        }
+        else
+        {
+            <h1>Оплату відхилено</h1>
+            <p class="result-lead">Навчальна оплата недоступна. Гроші не списано. Попросіть адміністратора перевірити конфігурацію.</p>
+        }
+        <dl class="receipt">
+            <div><dt>Концерт</dt><dd>@Model.Concert.Artist</dd></div>
+            <div><dt>Кількість квитків</dt><dd>@Model.Quantity</dd></div>
+            <div><dt>Умовна сума</dt><dd>@((Model.Quantity * Model.Concert.Price).ToString("0.##", uk)) ₴</dd></div>
+            @if (!string.IsNullOrWhiteSpace(Model.Reference))
+            {
+                <div><dt>Номер спроби</dt><dd class="reference">@Model.Reference</dd></div>
+            }
+        </dl>
+        <a class="button acid" href="/#catalog">Повернутися до афіші <span aria-hidden="true">↗</span></a>
+    </article>
+</div>

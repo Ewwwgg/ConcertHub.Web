@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 460" aria-hidden="true">
+ <defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0h32" fill="none" stroke="#252820" stroke-width="1"/></pattern>
+  <radialGradient id="glow"><stop stop-color="#6d7928" stop-opacity=".46"/><stop offset="1" stop-color="#10100f" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="660" height="460" fill="url(#grid)"/>
+ <ellipse cx="356" cy="225" rx="295" ry="224" fill="url(#glow)"/>
+ <g fill="none" stroke="#d3fb43" stroke-width="2" transform="rotate(-16 350 230)">
+  <ellipse cx="350" cy="230" rx="292" ry="119" opacity=".25"/>
+  <ellipse cx="350" cy="230" rx="274" ry="110" opacity=".35"/>
+  <ellipse cx="350" cy="230" rx="256" ry="101" opacity=".46"/>
+  <ellipse cx="350" cy="230" rx="238" ry="92" opacity=".57"/>
+  <ellipse cx="350" cy="230" rx="220" ry="83" opacity=".65"/>
+  <ellipse cx="350" cy="230" rx="202" ry="74" opacity=".75"/>
+  <ellipse cx="350" cy="230" rx="184" ry="65" opacity=".84"/>
+  <ellipse cx="350" cy="230" rx="166" ry="56" opacity=".93"/>
+  <ellipse cx="350" cy="230" rx="148" ry="47"/>
+  <ellipse cx="350" cy="230" rx="130" ry="38"/>
+  <ellipse cx="350" cy="230" rx="112" ry="29"/>
+  <ellipse cx="350" cy="230" rx="94" ry="20"/>
+  <ellipse cx="350" cy="230" rx="76" ry="11" fill="#d3fb43"/>
+ </g>
+ <g fill="#d3fb43">
+  <path d="M494 92h8l3-17 3 17h8l-6 5 2 9-7-5-7 5 2-9z"/><path d="M182 331h10l3-13 4 13h10l-7 6 3 9-10-5-8 5 3-9z"/><circle cx="559" cy="243" r="3"/><circle cx="113" cy="174" r="3"/>
+ </g>
+ <path d="M492 311h95m-16 16h16M76 123h96m-96 16h16" fill="none" stroke="#838a5c" stroke-dasharray="3 4"/>
+ <g fill="#b8c489" font-family="monospace" font-size="12"><text x="76" y="110">FREQ_001</text><text x="511" y="349">LIVE / DEMO</text></g>
+</svg>

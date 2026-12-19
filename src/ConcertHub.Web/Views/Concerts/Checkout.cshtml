@@ -1,0 +1,28 @@
+@model CheckoutView
+@{
+    ViewData["Title"] = "Оформлення квитків";
+    var uk = CultureInfo.GetCultureInfo("uk-UA");
+}
+<div class="shell flow">
+    <a class="back" href="/#catalog"><span aria-hidden="true">←</span> До афіші</a>
+    <div class="flow-head"><p class="eyebrow">02 / КВИТОК</p><h1>Оформлення квитків</h1><p>Обери кількість і перевір, як працює навчальна оплата.</p></div>
+    <div class="flow-grid">
+        <article class="panel ticket">
+            <p class="eyebrow">ТВІЙ КОНЦЕРТ</p>
+            <h2 data-testid="checkout-artist">@Model.Concert.Artist</h2>
+            <p>@Model.Concert.Date</p>
+            <p>@Model.Concert.Venue · @Model.Concert.City</p>
+            <div class="ticket-price"><strong>@Model.Concert.Price.ToString("0.##", uk) ₴</strong><span>за один квиток · умовна ціна</span></div>
+        </article>
+        <form method="post" action="/tickets/@Model.Concert.Id" class="panel checkout-form" data-testid="checkout-form">
+            @Html.AntiForgeryToken()
+            <h2>Дані замовлення</h2>
+            <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+            <label for="Quantity">Кількість квитків</label>
+            <input asp-for="Quantity" type="number" min="1" max="5" step="1" required>
+            <span asp-validation-for="Quantity" class="validation" role="alert"></span>
+            <p class="note"><strong>Тільки симуляція.</strong> Реквізити картки не потрібні. Гроші не списуються.</p>
+            <button class="button acid" type="submit" data-testid="pay">Симулювати оплату <span aria-hidden="true">↗</span></button>
+        </form>
+    </div>
+</div>

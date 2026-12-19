@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12110f">
+    <title>@(ViewData["Title"] ?? "Афіша") · ConcertHub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <a class="skip" href="#content">До основного вмісту</a>
+    <header class="masthead">
+        <div class="shell masthead-inner">
+            <a class="brand" href="/" aria-label="ConcertHub, на головну">
+                <span aria-hidden="true" class="brand-mark">✳</span><span>Concert<span class="brand-accent">Hub</span></span>
+            </a>
+            <nav aria-label="Основна навігація"><a class="nav-link" href="/#catalog">Афіша</a></nav>
+            <span class="edition"><span aria-hidden="true"></span> DEMO · IT STEP</span>
+        </div>
+    </header>
+    <main id="content">
+        @RenderBody()
+    </main>
+    <footer class="footer shell">
+        <p class="wordmark">Concert<span>Hub</span></p>
+        <p>Навчальний проєкт. Події вигадані, справжні платежі не приймаються.</p>
+    </footer>
+</body>
+</html>
